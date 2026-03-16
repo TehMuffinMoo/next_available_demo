@@ -17,3 +17,7 @@ variable "network_layout" {
     }
   }
 }
+
+variable "region" {
+    default = "UKW"
+}
