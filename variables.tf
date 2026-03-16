@@ -1,11 +1,19 @@
-variable "next_available_vnets" {
-  type        = list(string)
-  description = "List of names for the next available address blocks"
-  default     = ["vnet1", "vnet2"]
-}
+variable "network_layout" {
+  type = map(object({
+    vnet_name = string
+    subnets   = list(string)
+  }))
 
-variable "next_available_subnets" {
-  type        = list(string)
-  description = "List of names for the next available address blocks"
-  default     = ["subnet1", "subnet2", "subnet3"]
+  description = "Customisable VNet-to-subnet mapping"
+
+  default = {
+    vnet1 = {
+      vnet_name = "vnet1"
+      subnets   = ["subnet1", "subnet2"]
+    }
+    vnet2 = {
+      vnet_name = "vnet2"
+      subnets   = ["subnetA", "subnetB", "subnetC"]
+    }
+  }
 }

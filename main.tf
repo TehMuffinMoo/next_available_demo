@@ -1,10 +1,10 @@
 resource "bloxone_ipam_address_block" "vnet" {
-  for_each = toset(var.next_available_vnets)
+  for_each = var.network_layout
 
   next_available_id = data.bloxone_ipam_address_blocks.parent.results[0].id
 
   cidr  = 24
-  name  = "${each.value}"
+  name  = each.value.vnet_name
   space = data.bloxone_ipam_ip_spaces.ip_space.results[0].id
 }
 
