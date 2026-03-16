@@ -1,6 +1,6 @@
 data "bloxone_ipam_ip_spaces" "ip_space" {
   filters = {
-    "name" = "tf-demo"
+    "name" = var.ip_space
   }
 }
 

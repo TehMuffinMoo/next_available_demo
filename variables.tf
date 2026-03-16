@@ -21,3 +21,7 @@ variable "network_layout" {
 variable "region" {
     default = "UKW"
 }
+
+variable "ip_space" {
+    default = "tf-demo"
+}
