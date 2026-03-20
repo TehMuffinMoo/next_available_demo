@@ -47,7 +47,7 @@ variable "network_layout" {
 }
 
 variable "region" {
-    default = "UKW"
+    default = "UKS"
 }
 
 variable "ip_space" {
